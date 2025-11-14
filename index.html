@@ -1,0 +1,3554 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Set LocalStorage</title>
+</head>
+<body>
+  <h3>LocalStorage Set Example</h3>
+
+  <script>
+    // Hard-coded values
+    let metaInfo={
+    "userId": "879cc4de-456e-4b5d-b264-6c7c2bc37385",
+    "username": "TnwrimsAdmin",
+    "firstName": "TNWRIMS ",
+    "lastName": "Admin",
+    "email": "pradeepyalla@vassarlabs.com",
+    "mobileNo": "+917993535965",
+    "userDetailsJson": {
+        "data": {},
+        "scope": null
+    },
+    "createdTs": null,
+    "updatedTs": null,
+    "lastLoginTs": "2025-11-14T06:03:52.161+00:00",
+    "status": true,
+    "title": null,
+    "customerId": "bc30fb51-5b25-4962-9f2f-6a3a8442333b",
+    "customerName": "tnwrimsAdmin",
+    "customAttributes": null,
+    "previousLoginTs": "2025-11-14T05:48:21.156+00:00"
+}
+let refreshToken="eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIwNzM2YjIwOS1lMTBiLTRkYzUtYTlhYy04MDY1Yjk3YTA0MWUifQ.eyJleHAiOjE3NjU2OTIyMzAsImlhdCI6MTc2MzEwMDIzMSwianRpIjoiZGFiNjdlMDEtOWMzZC00NzBhLThlNGMtNjFjNjMxNGUxZTY3IiwiaXNzIjoiaHR0cHM6Ly90bndyaW1zLnRuLmdvdi5pbi9hdXRoL3JlYWxtcy90bndyaW1zUmVhbG0iLCJhdWQiOiJodHRwczovL3Rud3JpbXMudG4uZ292LmluL2F1dGgvcmVhbG1zL3Rud3JpbXNSZWFsbSIsInN1YiI6Ijg3OWNjNGRlLTQ1NmUtNGI1ZC1iMjY0LTZjN2MyYmMzNzM4NSIsInR5cCI6IlJlZnJlc2giLCJhenAiOiJ0bndyaW1zQ2xpZW50Iiwibm9uY2UiOiJlZDY3NDE4Zi02MjRmLTQ1YjMtODQ5Zi0xNjEyZmNkZGVkMzEiLCJzZXNzaW9uX3N0YXRlIjoiNjI5ZTBjNGUtMmExMC00Njk2LWFhZTgtZWM2Yzk4MmRhYjE1Iiwic2NvcGUiOiJvcGVuaWQgcHJvZmlsZSBlbWFpbCIsInNpZCI6IjYyOWUwYzRlLTJhMTAtNDY5Ni1hYWU4LWVjNmM5ODJkYWIxNSJ9.XLr247L5FzIU4z1JV70iS_FAwk1vlcptDrTNrpfkp3Lusoah1sGqTShc2Ee6-m2Y7B37pTeKLNtAjr207HP74A"
+let token="eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJTcDR2bFZ6ZHVBU2ZuOU1CWXJPekIxWjFycnRHclY3XzdxOXdXTGZhYVJFIn0.eyJleHAiOjE3NjM1MzIyMzEsImlhdCI6MTc2MzEwMDIzMSwiYXV0aF90aW1lIjoxNzYzMTAwMjMwLCJqdGkiOiIxNTE5NWFiMC1jMzlkLTRlNjMtOGM4NC0xNmRjYmFlYWMzNWEiLCJpc3MiOiJodHRwczovL3Rud3JpbXMudG4uZ292LmluL2F1dGgvcmVhbG1zL3Rud3JpbXNSZWFsbSIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiI4NzljYzRkZS00NTZlLTRiNWQtYjI2NC02YzdjMmJjMzczODUiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJ0bndyaW1zQ2xpZW50Iiwibm9uY2UiOiJlZDY3NDE4Zi02MjRmLTQ1YjMtODQ5Zi0xNjEyZmNkZGVkMzEiLCJzZXNzaW9uX3N0YXRlIjoiNjI5ZTBjNGUtMmExMC00Njk2LWFhZTgtZWM2Yzk4MmRhYjE1IiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImRlZmF1bHQtcm9sZXMtdG53cmltc3JlYWxtIiwib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoib3BlbmlkIHByb2ZpbGUgZW1haWwiLCJzaWQiOiI2MjllMGM0ZS0yYTEwLTQ2OTYtYWFlOC1lYzZjOTgyZGFiMTUiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJUTldSSU1TICBBZG1pbiIsInByZWZlcnJlZF91c2VybmFtZSI6InRud3JpbXNhZG1pbiIsImdpdmVuX25hbWUiOiJUTldSSU1TICIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJlbWFpbCI6InByYWRlZXB5YWxsYUB2YXNzYXJsYWJzLmNvbSJ9.ABeEKMw4yhisA2sVviEC2Tkaa6sLHT-BIklD6QjjpmFp3MpocWQ_2O0wJNV7W-xXXFMfoAkuGTZkpZSamAmgSBJ2Jv2bfAVkvojytRkaAD3WxAUb0KmAN8cGC7z4WmqhyDZLR9Pr7erh-7SydbsJ4vmDpbDHiXOHqRa5Bt2k7EX6CVj5fEA7w7pWbV-TZgJXF3toWPCcFiW7ZUhjlY5bNhvoxjKSvqxn-hwRkRtnoMAjHNS0K8px_OjRWPy1IZcj6WmPLdSJhFmKPHBxq_1xKe6LxRfomziirJFVsx064IUl_6JRpyhaz0aELZdAHOi8f3wFRDmxpa9rAbEGJUECdQ"
+let userInfo={
+    "firstName": "TNWRIMS ",
+    "lastName": "Admin",
+    "username": "TnwrimsAdmin",
+    "userId": "879cc4de-456e-4b5d-b264-6c7c2bc37385",
+    "promptForChangePassword": false
+}
+let userPermissions={
+    "meta": {
+        "userId": "879cc4de-456e-4b5d-b264-6c7c2bc37385",
+        "username": "TnwrimsAdmin",
+        "firstName": "TNWRIMS ",
+        "lastName": "Admin",
+        "email": "pradeepyalla@vassarlabs.com",
+        "mobileNo": "+917993535965",
+        "userDetailsJson": {
+            "data": {},
+            "scope": null
+        },
+        "createdTs": null,
+        "updatedTs": null,
+        "lastLoginTs": "2025-11-14T06:03:52.161+00:00",
+        "status": true,
+        "title": null,
+        "customerId": "bc30fb51-5b25-4962-9f2f-6a3a8442333b",
+        "customerName": "tnwrimsAdmin",
+        "customAttributes": null,
+        "previousLoginTs": "2025-11-14T05:48:21.156+00:00"
+    },
+    "permissions": {
+        "TNWRIMS": {
+            "applicationId": "739d3faf-202c-472e-96c2-f92827819453",
+            "applicationName": "TNWRIMS",
+            "roleId": "849cfc01-48f8-4245-aee6-f260851062aa",
+            "roleName": "Portal Admin",
+            "userRoleScope": {
+                "data": null,
+                "scope": []
+            },
+            "resources": {
+                "wb/gis": {
+                    "resourceId": "c2cd1638-562b-4dff-b7ec-dcfc2cc00c16",
+                    "resourceName": "wb/gis",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/pichart": {
+                    "resourceId": "cf6f811d-c10a-4abe-9930-2861755da592",
+                    "resourceName": "ndi/pichart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/entity": {
+                    "resourceId": "6f1d5239-9a1d-4a9c-9bf7-408faacd3295",
+                    "resourceName": "domesticwaterdemand/entity",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/generateWaterReleaseScheduleTemplate": {
+                    "resourceId": "efbffcd0-96a1-44d0-b42d-cd1aa4686c28",
+                    "resourceName": "canal/generateWaterReleaseScheduleTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/submitCropTypeData": {
+                    "resourceId": "41615b86-dbc0-4ca4-863b-6d21a49600f4",
+                    "resourceName": "cams/submitCropTypeData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/master/policy": {
+                    "resourceId": "da01c3ca-554f-41f2-a261-9d0705ad1f36",
+                    "resourceName": "model/master/policy",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/insertWebData": {
+                    "resourceId": "37c0e55a-67bc-4d2f-afac-b597b908a688",
+                    "resourceName": "waterquality/insertWebData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/getminmax": {
+                    "resourceId": "2c713610-9883-4f64-b09a-126239d6b016",
+                    "resourceName": "utility/getminmax",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "relayUserProjectData": {
+                    "resourceId": "2cd0960d-99d4-4b28-97b8-9a4bcad9996d",
+                    "resourceName": "relayUserProjectData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/allChildrenForParentChildType": {
+                    "resourceId": "d0f14acb-ad74-420d-b727-c8f874da4089",
+                    "resourceName": "locations/allChildrenForParentChildType",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/fetchWaterReleaseCycleDateListForApp": {
+                    "resourceId": "658daed9-5817-4e54-b8d3-5db124af109c",
+                    "resourceName": "canal/fetchWaterReleaseCycleDateListForApp",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/chart": {
+                    "resourceId": "3041ba12-5472-494a-8498-344c44aacb77",
+                    "resourceName": "waterquality/chart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/timeseries": {
+                    "resourceId": "160f35d4-0a5c-41ec-8345-446c75188c87",
+                    "resourceName": "waterquality/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/timeseries": {
+                    "resourceId": "f932ce64-d0c5-4ad9-90e4-90e1163d2e40",
+                    "resourceName": "rf/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/update": {
+                    "resourceId": "892be62b-e9a5-4883-b8c8-d8098284a9c5",
+                    "resourceName": "result/update",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wq/restserver": {
+                    "resourceId": "5ffd6d78-9892-4629-8a6e-dedacdff0ca0",
+                    "resourceName": "wq/restserver",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/uploadCropSownAreaFromDashboard": {
+                    "resourceId": "4a800f7d-9bc1-48d3-8ca3-44b3e24e8a22",
+                    "resourceName": "canal/uploadCropSownAreaFromDashboard",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/generate/dump": {
+                    "resourceId": "ffb96590-43e0-4407-8b25-ce0eef4123ce",
+                    "resourceName": "reservoir/generate/dump",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/aggregatedData": {
+                    "resourceId": "7205fe9c-c03b-409d-9dda-71eb9aacab35",
+                    "resourceName": "mitank/aggregatedData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "modelaggr": {
+                    "resourceId": "68ad1819-e836-4886-b301-2b74cf0a07d3",
+                    "resourceName": "modelaggr",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/getHeatMapForTimePeriod": {
+                    "resourceId": "f2b1d7f3-9d3c-4af6-9905-fab793422836",
+                    "resourceName": "gw/getHeatMapForTimePeriod",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "getICMCropMDData": {
+                    "resourceId": "ab37ed89-ef65-4e3f-9f01-394fd7b19cec",
+                    "resourceName": "getICMCropMDData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data": {
+                    "resourceId": "1b2adb88-6cb9-49e9-887c-ea98ddf21cb4",
+                    "resourceName": "model/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/table/pump": {
+                    "resourceId": "ad9d904f-41dc-4936-83e0-03131cd50f54",
+                    "resourceName": "rop/dashboard/scada/table/pump",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecast/getDataForLatLon": {
+                    "resourceId": "30df1aab-de16-4dfd-a00c-cec921f78ea0",
+                    "resourceName": "weatherForecast/getDataForLatLon",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/timeseries": {
+                    "resourceId": "0c307371-4363-4cb6-b46b-43928010f582",
+                    "resourceName": "rivergauge/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wateraudit": {
+                    "resourceId": "6903a63c-81d7-4649-b917-c31078e34026",
+                    "resourceName": "wateraudit",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/compute/scrape": {
+                    "resourceId": "673d8fd8-7b2a-4f7f-8fd4-ee5cacad80d0",
+                    "resourceName": "mitank/compute/scrape",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought/cropSownArea": {
+                    "resourceId": "1e052529-6cde-4de9-ad8d-0242d8b4d553",
+                    "resourceName": "drought/cropSownArea",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecast/getCatchmentRainfallForecastData": {
+                    "resourceId": "0ad5b4fb-2d8a-499b-ac9d-9165845b2b17",
+                    "resourceName": "weatherForecast/getCatchmentRainfallForecastData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "bulletin/downloadReportFile": {
+                    "resourceId": "13124955-7b96-4614-b764-696372a99d55",
+                    "resourceName": "bulletin/downloadReportFile",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data/configuration": {
+                    "resourceId": "be52dc5a-a5da-4539-9d25-0d1430ec0b31",
+                    "resourceName": "model/data/configuration",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/spatial-bar": {
+                    "resourceId": "69ca63a3-f5e6-4e0e-bc08-b3652eab6b02",
+                    "resourceName": "wb/spatial-bar",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/list/view": {
+                    "resourceId": "646e5242-0ec8-456e-b5c2-483a6f6f83e2",
+                    "resourceName": "model/list/view",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "analytics/getAllMetricsData": {
+                    "resourceId": "8fbcea75-a6f9-4ee3-bd33-646ad4399ab3",
+                    "resourceName": "analytics/getAllMetricsData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "monitoring": {
+                    "resourceId": "282c2eec-d5d0-450b-a615-303c0d80226b",
+                    "resourceName": "monitoring",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getReservoirData": {
+                    "resourceId": "2ce49b17-7c24-4d51-86cc-3fc2af6c39b1",
+                    "resourceName": "reservoir/getReservoirData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/timeperiodconfig/template": {
+                    "resourceId": "70bf004a-32c8-49ca-a232-50532b2a5c7a",
+                    "resourceName": "model/timeperiodconfig/template",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/compute/aggregate": {
+                    "resourceId": "54342f8c-3fd3-4894-a8a5-7d99621981cd",
+                    "resourceName": "waterquality/compute/aggregate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "v2/ndi/charts": {
+                    "resourceId": "7ddfa772-ffe3-4581-ab3f-a7940844c3d4",
+                    "resourceName": "v2/ndi/charts",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/mitankMetaData": {
+                    "resourceId": "041355a2-188a-4ef6-9455-9d7f7277a04e",
+                    "resourceName": "mitank/mitankMetaData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ag/fetchdeleteLmu": {
+                    "resourceId": "bf4389a5-336c-4118-883d-e1230cdbe7ad",
+                    "resourceName": "ag/fetchdeleteLmu",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/gridHeatMap": {
+                    "resourceId": "ae1f0365-bdd2-4791-aa42-911962462c40",
+                    "resourceName": "rf/gridHeatMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/insert": {
+                    "resourceId": "94dc539d-c34f-4c66-b773-5f675d735692",
+                    "resourceName": "domesticwaterdemand/insert",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/uploadRiverGaugeData": {
+                    "resourceId": "9f90efc0-3f35-40bf-a4b2-2664760b39d2",
+                    "resourceName": "rivergauge/uploadRiverGaugeData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getEnsembleForecastData": {
+                    "resourceId": "cb31a98f-1643-4ef6-b23c-d45a54a123ee",
+                    "resourceName": "weatherForecastv2/getEnsembleForecastData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getPopUpData": {
+                    "resourceId": "06814f49-e201-4b92-acfa-73f332b94bd0",
+                    "resourceName": "canal/getPopUpData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/config": {
+                    "resourceId": "7457d0fa-3d88-4702-8701-7d95b1a8ff5e",
+                    "resourceName": "cams/config",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/chart/pump": {
+                    "resourceId": "933e1dd0-74cc-475c-9b6b-f16abc5a9334",
+                    "resourceName": "rop/dashboard/scada/chart/pump",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/dailyData": {
+                    "resourceId": "887c5e47-9cdf-4564-891c-340a53082e78",
+                    "resourceName": "canal/dailyData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/triggerAg": {
+                    "resourceId": "781061d0-5b10-4360-8a75-d8968c871800",
+                    "resourceName": "wb/triggerAg",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "self/catchment": {
+                    "resourceId": "fb05a036-04f9-4c94-88d6-867013dfee36",
+                    "resourceName": "self/catchment",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/rfDistributionReport": {
+                    "resourceId": "bc33dd6d-e6e9-4108-8ca5-016d9db7dc80",
+                    "resourceName": "rf/rfDistributionReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dbdump": {
+                    "resourceId": "06f9b710-81d0-4869-a094-01ec483ffa1f",
+                    "resourceName": "rop/dbdump",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/statistics": {
+                    "resourceId": "6ba8c352-1cb4-467c-8ce7-54c765f39bdd",
+                    "resourceName": "vgis/statistics",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/getHeatmapForTimePeriod": {
+                    "resourceId": "586bada8-307c-4a3b-8965-40fcc7e0dcde",
+                    "resourceName": "rf/getHeatmapForTimePeriod",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getExtendedHeatMapData": {
+                    "resourceId": "3c8f4566-6d21-4a9c-bd22-a13c3738efc5",
+                    "resourceName": "weatherForecastv2/getExtendedHeatMapData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/SatelliteCropSummaryInfo": {
+                    "resourceId": "774ad918-d78c-499e-aa01-0f4e2663efec",
+                    "resourceName": "canal/SatelliteCropSummaryInfo",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/domestic": {
+                    "resourceId": "edb14789-3290-4967-87ad-df9c9ad32ac6",
+                    "resourceName": "domesticwaterdemand/domestic",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getStartAndEndDateForSeason": {
+                    "resourceId": "524c0231-3f3e-48fa-86d5-c1a5667734b1",
+                    "resourceName": "comm/getStartAndEndDateForSeason",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/aggregateSatelliteData": {
+                    "resourceId": "6836f2df-29be-447a-8d61-f10c0407de4a",
+                    "resourceName": "cams/aggregateSatelliteData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/chart/demand": {
+                    "resourceId": "1a07c5a7-0570-489d-aac2-3700c669d9ac",
+                    "resourceName": "rop/dashboard/scada/chart/demand",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/scrapeAndInsertTNPWDData": {
+                    "resourceId": "04e3900b-2463-4645-a205-ef0fa2d603e3",
+                    "resourceName": "gw/scrapeAndInsertTNPWDData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/liveStocks/aggregate": {
+                    "resourceId": "404f5543-de08-4a78-8a54-930f49169237",
+                    "resourceName": "domesticwaterdemand/liveStocks/aggregate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/liveinsert": {
+                    "resourceId": "9512a510-e79c-418c-b3b2-f268b465d793",
+                    "resourceName": "domesticwaterdemand/liveinsert",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/cropSummaryInfo": {
+                    "resourceId": "668e022f-c40b-480c-9af4-a3161e9496bc",
+                    "resourceName": "canal/cropSummaryInfo",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/components": {
+                    "resourceId": "7f054122-3d66-4a64-8273-3fa73de0ca10",
+                    "resourceName": "model/components",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/forecast/timeseries": {
+                    "resourceId": "4df9538c-79b7-4156-8b45-c196060505be",
+                    "resourceName": "rf/forecast/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wsc/getGWVillageSurveyData": {
+                    "resourceId": "34dd92a2-5c16-4ce3-951d-e171eebd22d9",
+                    "resourceName": "wsc/getGWVillageSurveyData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getReport": {
+                    "resourceId": "9e7fa676-5154-4c07-9f2d-6b5ec19e0de8",
+                    "resourceName": "weatherForecastv2/getReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/parseDataFromCSV": {
+                    "resourceId": "64b13951-99b4-42be-8b52-6262338621fa",
+                    "resourceName": "cams/parseDataFromCSV",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/save": {
+                    "resourceId": "d0b27337-eec9-4ece-a089-4f8c36c6f363",
+                    "resourceName": "model/save",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "sm/aggregated": {
+                    "resourceId": "bfb99ad0-b5e9-4983-bd81-dfdf86e10974",
+                    "resourceName": "sm/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/aggregated": {
+                    "resourceId": "38da0b43-b3e8-490c-8b44-01bae1c348f4",
+                    "resourceName": "waterquality/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/state/temporal/data": {
+                    "resourceId": "09e7fa09-883a-414e-8f4f-8ab38f789c70",
+                    "resourceName": "rop/dashboard/state/temporal/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/delete": {
+                    "resourceId": "e0f8c441-474e-4193-aa40-c607f8761600",
+                    "resourceName": "model/delete",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/compute/metadatascrape": {
+                    "resourceId": "ee14de27-7a23-41f1-b38a-22a17b70bbff",
+                    "resourceName": "mitank/compute/metadatascrape",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data/configuration/bulkupload": {
+                    "resourceId": "e02c5c20-3c20-418e-b7fc-bdca5036dd84",
+                    "resourceName": "model/data/configuration/bulkupload",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data/download": {
+                    "resourceId": "6b1661a7-1d13-4d88-9c1e-5f288b766e9c",
+                    "resourceName": "model/data/download",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getTableDataFiltered": {
+                    "resourceId": "53383a70-375e-4052-81a0-9cf772ac6b2f",
+                    "resourceName": "weatherForecastv2/getTableDataFiltered",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/testPostApi": {
+                    "resourceId": "04d3b90a-88d3-45df-a5c0-bcf438227413",
+                    "resourceName": "reservoir/testPostApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/getRFStationReport": {
+                    "resourceId": "87f06266-a537-470e-b75b-af842d105b53",
+                    "resourceName": "rf/getRFStationReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/waterReleaseSummary": {
+                    "resourceId": "fcabe40f-8f4d-4d9b-a487-693364398c24",
+                    "resourceName": "canal/waterReleaseSummary",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/getFlowTableData": {
+                    "resourceId": "98581d00-0a2f-4fce-bda4-86a67733e8a2",
+                    "resourceName": "flowforecast/getFlowTableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data/configuration/save": {
+                    "resourceId": "18ce62b8-d4aa-41c2-b3a7-2e4272805079",
+                    "resourceName": "model/data/configuration/save",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/create": {
+                    "resourceId": "ebfb36b3-c8e5-4e3c-b837-447242377344",
+                    "resourceName": "model/create",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/getGWReport": {
+                    "resourceId": "20705677-de3e-45c6-8b5f-6a908c0002a4",
+                    "resourceName": "groundwater/getGWReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wq/timeseries": {
+                    "resourceId": "2e83ee32-e270-4524-bf44-8a5af03e4682",
+                    "resourceName": "wq/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "nowcast/getHeatMapData": {
+                    "resourceId": "bda2e63d-1108-4adb-9025-7235fc43b9b4",
+                    "resourceName": "nowcast/getHeatMapData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/map/lastKnown": {
+                    "resourceId": "73b308b1-c48f-4859-ae0a-57ae9fa3eb48",
+                    "resourceName": "ndi/map/lastKnown",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "RAINFALL MODULE": {
+                    "resourceId": "e01956d4-8409-48f4-af11-38114f3ca814",
+                    "resourceName": "RAINFALL MODULE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/fetchWaterReleaseCycleDateListForAppTest": {
+                    "resourceId": "abce535c-44cb-443a-b206-643c67deaaac",
+                    "resourceName": "canal/fetchWaterReleaseCycleDateListForAppTest",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/insertBulkWaterReleaseCycleDateList": {
+                    "resourceId": "35990f70-1cee-40df-9158-447ce13ab115",
+                    "resourceName": "canal/insertBulkWaterReleaseCycleDateList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "USER MANAGEMENT": {
+                    "resourceId": "31445c09-ccd2-4213-86b0-4288c7ccb522",
+                    "resourceName": "USER MANAGEMENT",
+                    "actions": [
+                        "EDIT",
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/validate": {
+                    "resourceId": "d39dcb04-a7cc-409b-b2fa-cfad8edce1f0",
+                    "resourceName": "vgis/validate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/updateDB": {
+                    "resourceId": "31fbaa1c-2025-49f1-89bf-77d8c9affeae",
+                    "resourceName": "cams/updateDB",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/state/summary/table": {
+                    "resourceId": "61fd83cd-0b7a-474d-b021-5846a53c31e9",
+                    "resourceName": "rop/dashboard/state/summary/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/donutStockchart": {
+                    "resourceId": "2c49400d-b73e-4795-af50-fa4c11b48091",
+                    "resourceName": "domesticwaterdemand/donutStockchart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/table/reservoir": {
+                    "resourceId": "e9d0e898-af81-40be-9b2b-025be2b580bf",
+                    "resourceName": "rop/dashboard/scada/table/reservoir",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/project/summary": {
+                    "resourceId": "caece168-73c4-416b-b94b-ddba14d4a481",
+                    "resourceName": "rop/dashboard/project/summary",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/ratingdata/downloadCsv": {
+                    "resourceId": "1a1dd731-f26b-43c1-aadb-38c058dda978",
+                    "resourceName": "reservoir/ratingdata/downloadCsv",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wcstructure/tableData": {
+                    "resourceId": "d3c8517b-d78b-48ff-ba44-a70450800438",
+                    "resourceName": "wcstructure/tableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getWaterCycleData": {
+                    "resourceId": "e1cafb3d-f9bc-402e-a576-e3f2474e4187",
+                    "resourceName": "canal/getWaterCycleData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getHeatMapData": {
+                    "resourceId": "595ac254-73c9-4f4c-99a7-b06625173cc2",
+                    "resourceName": "weatherForecastv2/getHeatMapData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "RESERVOIR MODULE": {
+                    "resourceId": "cbc8c617-1adb-4bd2-afdc-19ecea2d0211",
+                    "resourceName": "RESERVOIR MODULE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "getRFNeighbouringData": {
+                    "resourceId": "8ecf0e45-6bf7-4037-a3af-83fde2568291",
+                    "resourceName": "getRFNeighbouringData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/heatmap": {
+                    "resourceId": "6c235cd7-66fc-4945-b223-5698dab8a71a",
+                    "resourceName": "groundwater/heatmap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/ratingdata/downTemplate": {
+                    "resourceId": "3673f044-0449-42c5-87cd-535d18e4f748",
+                    "resourceName": "reservoir/ratingdata/downTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/downloadBulkUploadTemplate": {
+                    "resourceId": "caecf35c-b806-4e81-ba0d-03896426cf1e",
+                    "resourceName": "waterquality/downloadBulkUploadTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/parse/masterdata": {
+                    "resourceId": "f3337bea-3818-4ac5-917f-a61c36695bd6",
+                    "resourceName": "model/parse/masterdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/fetchSplitTypeData": {
+                    "resourceId": "f9481515-5c8c-467b-8395-bfe1a9dcb60f",
+                    "resourceName": "reservoir/fetchSplitTypeData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/gridHeatMap": {
+                    "resourceId": "395e9b29-5d59-4562-b776-c46abb7846a3",
+                    "resourceName": "gw/gridHeatMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getAllExtensionsForComponent/{component}": {
+                    "resourceId": "d4ad6e99-9543-4931-8e15-0af0eddc18f7",
+                    "resourceName": "comm/getAllExtensionsForComponent/{component}",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getWRData": {
+                    "resourceId": "f4e059c1-e40d-4308-bff1-dbcf5be16697",
+                    "resourceName": "canal/getWRData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/details": {
+                    "resourceId": "1f75870d-8e88-48bf-adb9-b7d270415ad0",
+                    "resourceName": "result/details",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/getNearestStations": {
+                    "resourceId": "a142cadc-537f-474a-ab54-fb5743dea743",
+                    "resourceName": "locations/getNearestStations",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/aggregated": {
+                    "resourceId": "3d62e5fe-b46e-4397-bd56-aa9a6e7c69ae",
+                    "resourceName": "tnswip/mi/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gwWaterquality/insertGwQualityWebData": {
+                    "resourceId": "eec6abf0-12db-4e90-a4d7-17d8bcf8619c",
+                    "resourceName": "gwWaterquality/insertGwQualityWebData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getResDataEntryReport": {
+                    "resourceId": "a493c0b9-f7d7-415c-85e6-de0d3ccaba2b",
+                    "resourceName": "reservoir/getResDataEntryReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "et": {
+                    "resourceId": "690b69d5-53bc-45eb-9e8e-3350cc08576e",
+                    "resourceName": "et",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/charts": {
+                    "resourceId": "28c752ee-e2a3-4830-bf8e-4c6a972183e3",
+                    "resourceName": "ndi/charts",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/timeSeriesData": {
+                    "resourceId": "c71d5cb4-043e-48f7-b21d-ebdb38aadd12",
+                    "resourceName": "mitank/timeSeriesData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/run": {
+                    "resourceId": "827e1bf3-e87f-4982-b82e-c981b61c2fb5",
+                    "resourceName": "model/run",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/cross/unit/convertor": {
+                    "resourceId": "aa097528-89ba-4dca-b48e-a7ef958b6567",
+                    "resourceName": "utility/cross/unit/convertor",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "dwd/compute/aggregate": {
+                    "resourceId": "16103101-437a-46eb-b415-d80eabc28404",
+                    "resourceName": "dwd/compute/aggregate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getFieldMDForLatLong": {
+                    "resourceId": "c8a5e3eb-2960-4c78-a4c0-73d428a5f5f7",
+                    "resourceName": "cams/getFieldMDForLatLong",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/aggregated": {
+                    "resourceId": "21046ea8-a0c8-48a9-ae7a-bfa8741b36da",
+                    "resourceName": "reservoir/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/compute/aggregate": {
+                    "resourceId": "a70ec3df-32f9-468e-98d5-b37171f87f67",
+                    "resourceName": "vgis/compute/aggregate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/table": {
+                    "resourceId": "4fa06fbc-a4d4-41da-b92f-bbe21b2e31ee",
+                    "resourceName": "ndi/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getCropTypeData": {
+                    "resourceId": "5281b2f6-17dc-4447-a0fe-818ad0cfc216",
+                    "resourceName": "cams/getCropTypeData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/getSourceWiseStationList": {
+                    "resourceId": "30856065-5225-460f-9fcd-6cdd360f7f8a",
+                    "resourceName": "locations/getSourceWiseStationList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/createGeoJson": {
+                    "resourceId": "093faee9-0edd-471f-abbf-69f235fed8d5",
+                    "resourceName": "cams/createGeoJson",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/locations": {
+                    "resourceId": "3d352e6d-f150-4c16-9e9e-8d76bfd8b922",
+                    "resourceName": "utility/locations",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/uploadBulkData": {
+                    "resourceId": "a8f11c02-2ea6-4b44-ab23-817a6bebac1a",
+                    "resourceName": "rf/uploadBulkData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "v2/ndi/table": {
+                    "resourceId": "1b0e6616-0b85-43c0-967d-e02c6488abd3",
+                    "resourceName": "v2/ndi/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/categorized/timeseries": {
+                    "resourceId": "90bdde14-2e44-4761-8b51-9f74e82ce280",
+                    "resourceName": "reservoir/categorized/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/table": {
+                    "resourceId": "9535013a-8d1a-463c-bfe5-83137e71d78b",
+                    "resourceName": "domesticwaterdemand/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/parseData": {
+                    "resourceId": "98abad18-1226-4ca3-853f-31f339b5473d",
+                    "resourceName": "cams/parseData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/getNetworkSVGConfigData": {
+                    "resourceId": "d3c4ec30-735e-4075-aff4-5d1f815dc533",
+                    "resourceName": "rop/getNetworkSVGConfigData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/tankStatusDetailedData": {
+                    "resourceId": "c70c6f41-bd2e-481f-86d8-e7345722259e",
+                    "resourceName": "tnswip/mi/tankStatusDetailedData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/forecast/aggregated": {
+                    "resourceId": "3c926bba-b4ed-4251-bd81-5f9a87f3b37d",
+                    "resourceName": "rf/forecast/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getFarmSatelliteData": {
+                    "resourceId": "f1511f0d-9d0e-4683-9d9c-0944318d902a",
+                    "resourceName": "cams/getFarmSatelliteData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rainfall/testGetApi": {
+                    "resourceId": "53d1331d-fe7f-461a-b142-0e94af4ecd2c",
+                    "resourceName": "rainfall/testGetApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getFarmSatelliteDataForComponent": {
+                    "resourceId": "b2b3c4b8-19eb-4e87-a292-f668070d8493",
+                    "resourceName": "cams/getFarmSatelliteDataForComponent",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/barinfo": {
+                    "resourceId": "6c91e459-5036-443d-b85d-d5d294071cec",
+                    "resourceName": "rop/dashboard/scada/barinfo",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/add/external": {
+                    "resourceId": "ba12192f-aa2d-451f-9e94-c95a5673b67f",
+                    "resourceName": "result/add/external",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/downloadAndProcessWeatherData": {
+                    "resourceId": "e7a1c6fe-6650-4e19-a7b4-50822c9f1894",
+                    "resourceName": "weatherForecastv2/downloadAndProcessWeatherData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/filters": {
+                    "resourceId": "0ec24faa-5318-4ce1-8b1a-6cf93c9ef443",
+                    "resourceName": "rop/dashboard/filters",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "iwd/aggregated": {
+                    "resourceId": "15019348-5c0e-4824-928a-482625f36173",
+                    "resourceName": "iwd/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/uniform/unit/convertor": {
+                    "resourceId": "a8e8a928-c1d2-45eb-bc80-10f58dc60a28",
+                    "resourceName": "utility/uniform/unit/convertor",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "v2/ndi/map": {
+                    "resourceId": "3a909adb-31c6-46d8-b898-b81c799553f8",
+                    "resourceName": "v2/ndi/map",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "sm/timeseries": {
+                    "resourceId": "30a7523a-ddf7-46f7-b8de-5b128ca1d5be",
+                    "resourceName": "sm/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "downstream/irrigation": {
+                    "resourceId": "4248fabd-e356-48ac-ac71-8d7b2b212f83",
+                    "resourceName": "downstream/irrigation",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/gwMap": {
+                    "resourceId": "2ffcb988-8b98-41b8-8877-216bff3bfa54",
+                    "resourceName": "gw/gwMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getprojects/waterauditdata": {
+                    "resourceId": "ff0cc089-10dd-4be9-9f01-fecc4f091fbf",
+                    "resourceName": "reservoir/getprojects/waterauditdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getLocTypes": {
+                    "resourceId": "9c20f216-3714-4e70-b65f-21e584c0d2ae",
+                    "resourceName": "comm/getLocTypes",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/timeseries": {
+                    "resourceId": "fe00637b-2063-4da2-9a93-b706f69d8898",
+                    "resourceName": "reservoir/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getComponentDataMap": {
+                    "resourceId": "150abdcf-60ca-47fc-8604-74990cf9b7d4",
+                    "resourceName": "cams/getComponentDataMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/utility/aggregate/business/data": {
+                    "resourceId": "a2722af3-55a7-4086-9679-881634c94be3",
+                    "resourceName": "rop/utility/aggregate/business/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/cropsownanalysis/headerdata": {
+                    "resourceId": "8aa6abc6-5e6b-46ce-a7b3-a719fcb68a80",
+                    "resourceName": "canal/cropsownanalysis/headerdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/replicate": {
+                    "resourceId": "c369dacf-85bf-43a7-9bfe-dd98bd8e5f8b",
+                    "resourceName": "model/replicate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/share": {
+                    "resourceId": "18ddd375-d9ed-45ff-8b7b-800e0c4e3a8c",
+                    "resourceName": "model/share",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/datatab": {
+                    "resourceId": "203c61b3-38e9-43a1-842d-c47945879569",
+                    "resourceName": "rop/dashboard/scada/datatab",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/piechartnew": {
+                    "resourceId": "ad1ab6a7-c504-496f-8f93-fc2b6fdb79a2",
+                    "resourceName": "ndi/piechartnew",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getSatelliteAggregated": {
+                    "resourceId": "d19e9adf-890b-4ce7-8424-4352aa9c1dc4",
+                    "resourceName": "canal/getSatelliteAggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getImagesData": {
+                    "resourceId": "ada18a3e-65df-4924-99c5-2f36ae544587",
+                    "resourceName": "comm/getImagesData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/aggr/location/data": {
+                    "resourceId": "8068df16-6d69-4fda-9539-5618b89a1795",
+                    "resourceName": "vgis/aggr/location/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "location/gpsdetails": {
+                    "resourceId": "18f8eb93-942b-494e-accc-b76d4328cde7",
+                    "resourceName": "location/gpsdetails",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/historicalData/downloadTemplate": {
+                    "resourceId": "1bd04d98-dea1-4ff5-9223-a1b192e87d39",
+                    "resourceName": "rivergauge/historicalData/downloadTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getSeasonsDatesForYear": {
+                    "resourceId": "f50e18d0-0505-4389-a178-f65829d1baf4",
+                    "resourceName": "comm/getSeasonsDatesForYear",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/flowwidgets/detaileddata": {
+                    "resourceId": "23d948dd-e56c-4d0d-b13f-696c82b7e5ea",
+                    "resourceName": "flowforecast/flowwidgets/detaileddata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/listReportFiles": {
+                    "resourceId": "b631236e-4898-445c-9fbb-d892589c9144",
+                    "resourceName": "flowforecast/listReportFiles",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/kpi": {
+                    "resourceId": "e80b6d13-1415-4553-8343-d0d82dad122e",
+                    "resourceName": "wb/kpi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/aggregated": {
+                    "resourceId": "aa520cb5-6da9-4c06-bc25-8696cf919a41",
+                    "resourceName": "groundwater/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getIrrEfficiencyData": {
+                    "resourceId": "48df77a6-8055-4c5f-9251-f23081000267",
+                    "resourceName": "cams/getIrrEfficiencyData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "et/etMap": {
+                    "resourceId": "f49b3ced-13ea-45ee-b767-3f52eab84900",
+                    "resourceName": "et/etMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/report": {
+                    "resourceId": "0b77bf3b-8bc3-4b26-894a-f990b6603070",
+                    "resourceName": "mitank/report",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/aggregated": {
+                    "resourceId": "adc6f4ad-0f3e-48f3-8270-c1fce2ad8faf",
+                    "resourceName": "gw/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "assetTable": {
+                    "resourceId": "9934395e-430b-4495-ac11-6acda4a1bf92",
+                    "resourceName": "assetTable",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/table": {
+                    "resourceId": "01b8fbf9-c5b1-418e-99c0-74115cfebb89",
+                    "resourceName": "waterquality/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/insert/historicalMinMax": {
+                    "resourceId": "50e6afb1-0407-432a-a9c8-ce64096eaa55",
+                    "resourceName": "ndi/insert/historicalMinMax",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "getInactiveSensorDetails": {
+                    "resourceId": "64052ad4-7980-4223-a86e-aeac3fe5b78d",
+                    "resourceName": "getInactiveSensorDetails",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought": {
+                    "resourceId": "6e5aa9b8-4ce4-45c8-9f29-3c533bd9d820",
+                    "resourceName": "drought",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getbulletinfile": {
+                    "resourceId": "2034bf7b-7345-424d-83a1-83e66c4d654a",
+                    "resourceName": "weatherForecastv2/getbulletinfile",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/uploadResHourlyData": {
+                    "resourceId": "fcd02c0d-4c26-4179-b49a-715140057dac",
+                    "resourceName": "reservoir/uploadResHourlyData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/updateStatusOfTanksMD": {
+                    "resourceId": "331213a0-916a-42bc-bf5a-84d7fce9d692",
+                    "resourceName": "tnswip/mi/updateStatusOfTanksMD",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/tree-map": {
+                    "resourceId": "287b4e26-0800-4e0b-a4e7-2f3eea3aebe5",
+                    "resourceName": "wb/tree-map",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir": {
+                    "resourceId": "13b0ebbe-cbf6-44a3-818f-e7d5296ed835",
+                    "resourceName": "reservoir",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/historicalData/fileUpload": {
+                    "resourceId": "082b6ac3-ea25-43b3-b1e2-e2c105179d73",
+                    "resourceName": "rivergauge/historicalData/fileUpload",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/ratingdata/fetch": {
+                    "resourceId": "666876f9-9dee-41d1-97a6-2397b247206b",
+                    "resourceName": "reservoir/ratingdata/fetch",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getStationsReport": {
+                    "resourceId": "fcdfd1b7-b5fb-4495-9235-dc3b71115cdd",
+                    "resourceName": "comm/getStationsReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/waterReleaseIndicator": {
+                    "resourceId": "084e1c50-174c-4671-939f-c8ff8c3fce6f",
+                    "resourceName": "canal/waterReleaseIndicator",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/fetchMetaData": {
+                    "resourceId": "acce9e3c-ca48-48c6-ad9e-61a5bc4fa5c9",
+                    "resourceName": "reservoir/fetchMetaData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/saveNetworkSVGConfigData": {
+                    "resourceId": "cf38642b-c82a-4ffd-ba32-26e81216a7a5",
+                    "resourceName": "rop/saveNetworkSVGConfigData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/download/data": {
+                    "resourceId": "96d0d4c9-37cf-45ba-8ed1-a1bb84639fa2",
+                    "resourceName": "result/download/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/chart/reservoir": {
+                    "resourceId": "3877cd8e-7789-457e-8f36-6fddee7870d8",
+                    "resourceName": "rop/dashboard/scada/chart/reservoir",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/fetchForecastFiles": {
+                    "resourceId": "29bfefd9-2667-4924-8a04-8055ca24ebae",
+                    "resourceName": "flowforecast/fetchForecastFiles",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cronSchedulerJob": {
+                    "resourceId": "cf87d8ce-c463-4740-8438-2a3ca7e60fe4",
+                    "resourceName": "cronSchedulerJob",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/allLocationList": {
+                    "resourceId": "d3424bad-83f4-401f-80be-937c7cf07acf",
+                    "resourceName": "locations/allLocationList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "RIVER_GAUGE MODULE": {
+                    "resourceId": "cabbad98-5d1e-4efa-8c77-5d9357d2cbe0",
+                    "resourceName": "RIVER_GAUGE MODULE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/timeseries": {
+                    "resourceId": "ab780136-63f1-4787-85f7-be8eddb445d8",
+                    "resourceName": "tnswip/mi/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/cross/unittypes": {
+                    "resourceId": "c997611f-e198-4ba0-8c1b-985d801276df",
+                    "resourceName": "utility/cross/unittypes",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "domesticwaterdemand/stock": {
+                    "resourceId": "4ff735a3-5553-4a21-8d01-2e28482c38bd",
+                    "resourceName": "domesticwaterdemand/stock",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getNowcastImageData": {
+                    "resourceId": "f027f14d-ccc6-4f9d-bf29-6504d35b33bf",
+                    "resourceName": "weatherForecastv2/getNowcastImageData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "MI_TANKS MODULE ": {
+                    "resourceId": "d2f981a8-8245-4217-a219-87ad5c920d20",
+                    "resourceName": "MI_TANKS MODULE ",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/web/update": {
+                    "resourceId": "9b1c4321-bf53-4b38-bff4-d8af86c61878",
+                    "resourceName": "reservoir/web/update",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/update/results": {
+                    "resourceId": "69fb07f6-4d31-42f3-bac9-30548cc44911",
+                    "resourceName": "rop/update/results",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/network": {
+                    "resourceId": "983892a0-4b0b-4d52-9803-467cddd341e5",
+                    "resourceName": "rop/dashboard/network",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/stationReport": {
+                    "resourceId": "ebe573f7-eedb-44d0-bdcd-081f5bdfb64b",
+                    "resourceName": "groundwater/stationReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "et/etTable": {
+                    "resourceId": "8769b11f-87b9-4015-8f1d-6dd02ebf6955",
+                    "resourceName": "et/etTable",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/objectivefuncconfig": {
+                    "resourceId": "73e1fe29-8b8d-4386-9fa1-58412817d0b1",
+                    "resourceName": "model/objectivefuncconfig",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/floodwidgets/counts": {
+                    "resourceId": "a19f3615-25dc-4618-b68b-e182e19fc348",
+                    "resourceName": "flowforecast/floodwidgets/counts",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rainfall/testPostApi": {
+                    "resourceId": "3ac588ad-042c-452e-83f6-0b8a3674dd2b",
+                    "resourceName": "rainfall/testPostApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getGapAyacutData": {
+                    "resourceId": "a6cf0220-6f7f-47bf-b191-c00a74bd491f",
+                    "resourceName": "cams/getGapAyacutData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/ratingdata/fetch": {
+                    "resourceId": "e945aa1b-b0ce-43c0-9e4e-742e2863de0d",
+                    "resourceName": "rivergauge/ratingdata/fetch",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/get/unapproved": {
+                    "resourceId": "3926a520-65d9-4f6d-b020-5b8030cdbf3a",
+                    "resourceName": "vgis/get/unapproved",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/generateCropSummaryInfoTemplate": {
+                    "resourceId": "08fefe02-1a50-48c5-9301-53ef8492d2d6",
+                    "resourceName": "canal/generateCropSummaryInfoTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rainfall/web/update": {
+                    "resourceId": "b032178e-a09e-491f-b669-38a0b4f97508",
+                    "resourceName": "rainfall/web/update",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/insertHeatMapForGW": {
+                    "resourceId": "41b44d2c-719f-48ac-b6df-b44917db9f7a",
+                    "resourceName": "gw/insertHeatMapForGW",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ag/editlmudata": {
+                    "resourceId": "9df5a294-3d3e-44fb-83a5-ebf89b9178ed",
+                    "resourceName": "ag/editlmudata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "iwd/tableData": {
+                    "resourceId": "064525b4-6cd0-4514-ad49-4642d6e472d7",
+                    "resourceName": "iwd/tableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/nodes": {
+                    "resourceId": "d4762a79-2f79-4572-894b-76f1ccf0f72d",
+                    "resourceName": "model/nodes",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/getdata": {
+                    "resourceId": "fa4fb93d-5c9e-4186-829b-527f5b7793c3",
+                    "resourceName": "vgis/getdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/testGetApi": {
+                    "resourceId": "c6f4fb0b-39f3-466a-a1f1-87ce29de5cf9",
+                    "resourceName": "reservoir/testGetApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/convert/single/data": {
+                    "resourceId": "dea7e173-228d-4d49-abdd-4a565693df3d",
+                    "resourceName": "utility/convert/single/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/heatmap": {
+                    "resourceId": "14a119ed-4285-4ba3-af48-1dc0693b4867",
+                    "resourceName": "rf/heatmap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/submitCropSownAreaFromDashboard": {
+                    "resourceId": "f1e5db1b-ffd8-4c0c-b420-a8552c96628f",
+                    "resourceName": "canal/submitCropSownAreaFromDashboard",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/export/userspecificmodels": {
+                    "resourceId": "5ccc0ed1-dd76-4fea-89bf-4f2647deb895",
+                    "resourceName": "rop/export/userspecificmodels",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/download/subcomponentdata": {
+                    "resourceId": "85157d58-40fb-452b-9e5c-318b4cd79b1b",
+                    "resourceName": "result/download/subcomponentdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/healthMITankAggregated": {
+                    "resourceId": "bb6ef062-4366-46db-b2b7-d67081bdb6c9",
+                    "resourceName": "tnswip/mi/healthMITankAggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/editTankMetaData": {
+                    "resourceId": "1a20adc1-b8a0-4ce9-ae08-928e9824d0ba",
+                    "resourceName": "tnswip/mi/editTankMetaData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cwd/aggregated": {
+                    "resourceId": "088f09d9-3b8c-4502-8c36-f64b10d770de",
+                    "resourceName": "cwd/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/load/master/data": {
+                    "resourceId": "855115f1-e88b-4523-b4b7-88d3f8e6beab",
+                    "resourceName": "utility/load/master/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/getRecentData": {
+                    "resourceId": "bda5eea7-975e-439a-95b9-5ec8ac9b51b2",
+                    "resourceName": "ndi/getRecentData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/getGWBizData": {
+                    "resourceId": "31c7a273-83cf-4582-aa6f-8cb763c96997",
+                    "resourceName": "gw/getGWBizData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/uploadBDdata": {
+                    "resourceId": "8643d22c-ef2e-4e20-be74-2f31a1a3f41f",
+                    "resourceName": "tnswip/uploadBDdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getResTotalOutflowData": {
+                    "resourceId": "7580e569-b055-4dc1-b72d-46e3cc201291",
+                    "resourceName": "reservoir/getResTotalOutflowData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/downloadGWFileTemplate": {
+                    "resourceId": "3a765746-2aca-420b-8a97-c2d5fa1891f5",
+                    "resourceName": "gw/downloadGWFileTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/entity": {
+                    "resourceId": "c5260d59-5f40-4335-a42b-e90612b98b16",
+                    "resourceName": "wb/entity",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getComponentTimeStepsData": {
+                    "resourceId": "4067b1a5-7d64-4656-9997-9034775b36bf",
+                    "resourceName": "cams/getComponentTimeStepsData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gwWaterquality/insertGwQualityWebData ": {
+                    "resourceId": "84a5cd84-2da0-4965-8d51-4a9cb6ac89de",
+                    "resourceName": "gwWaterquality/insertGwQualityWebData ",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "glofas": {
+                    "resourceId": "27bf2610-2925-4815-bd8e-cc8206b53c2b",
+                    "resourceName": "glofas",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getRFAccuracyData": {
+                    "resourceId": "e047c485-5d74-4b31-bb99-dd2a71994486",
+                    "resourceName": "weatherForecastv2/getRFAccuracyData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getChartData": {
+                    "resourceId": "b416410c-80e8-4a35-8387-89bf8f59827c",
+                    "resourceName": "weatherForecastv2/getChartData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/timeseries": {
+                    "resourceId": "7d9c827a-5629-43ab-9c5a-257febac09ef",
+                    "resourceName": "groundwater/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/uploadResBulkCsvData": {
+                    "resourceId": "1e513a9a-1d33-42b4-ac64-d6d8b2662c07",
+                    "resourceName": "reservoir/uploadResBulkCsvData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getprojects": {
+                    "resourceId": "65ec2349-5db4-43a7-a692-0529bac6e714",
+                    "resourceName": "reservoir/getprojects",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/insertOrDeleteExtensionsForComponent": {
+                    "resourceId": "d3ec8940-34e6-4162-a462-62ffdcf5f126",
+                    "resourceName": "comm/insertOrDeleteExtensionsForComponent",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/project/asondate": {
+                    "resourceId": "eac4c182-400a-4609-b3eb-a33ad4a880ce",
+                    "resourceName": "rop/dashboard/project/asondate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "SOIL MOISTURE MODULE": {
+                    "resourceId": "d436f37d-0a03-48cc-8c99-7d5ac0751bea",
+                    "resourceName": "SOIL MOISTURE MODULE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/masterdata": {
+                    "resourceId": "66ff5320-d095-4d94-bdb0-b2ab0636e90e",
+                    "resourceName": "model/masterdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/filterdata": {
+                    "resourceId": "e039ac84-ed15-4714-8ecd-6f555c43bf50",
+                    "resourceName": "rf/filterdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/survey/data": {
+                    "resourceId": "afe9b070-2e04-46ca-aabd-0014c36499fb",
+                    "resourceName": "vgis/survey/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "sm/heatmap": {
+                    "resourceId": "d9c9849e-1050-461f-aa1e-c3a9258fccf9",
+                    "resourceName": "sm/heatmap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "pumphouse": {
+                    "resourceId": "28e32b83-2df3-4aa1-89ec-e0af177e7d92",
+                    "resourceName": "pumphouse",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/downloadBulletin": {
+                    "resourceId": "d1fc6191-2a94-4e4c-993b-fd024b28471f",
+                    "resourceName": "flowforecast/downloadBulletin",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "nowcast/getChartData": {
+                    "resourceId": "392cd6a0-56f1-46f8-a6e1-2d896e702783",
+                    "resourceName": "nowcast/getChartData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/bulkUploadTemplate": {
+                    "resourceId": "d6191f8a-e538-4473-a674-0b324ef7a513",
+                    "resourceName": "rf/bulkUploadTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/timeseries": {
+                    "resourceId": "15f17bdc-0020-4954-ad84-dbf653cd34ba",
+                    "resourceName": "gw/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/submit": {
+                    "resourceId": "b6df46a0-d88a-42a4-b5ff-8e54797017dd",
+                    "resourceName": "vgis/submit",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/generateBulletin": {
+                    "resourceId": "986f574c-ba07-42d8-9221-c2cf4ae8984b",
+                    "resourceName": "flowforecast/generateBulletin",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wb/group-spatial-bar": {
+                    "resourceId": "1cf1dd06-9c1d-44b8-97c4-b82f375511e4",
+                    "resourceName": "wb/group-spatial-bar",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/ropmodelcache": {
+                    "resourceId": "7f0855e6-af4a-4f21-bc24-065029823358",
+                    "resourceName": "rop/ropmodelcache",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/download/log": {
+                    "resourceId": "9e7290dd-77fd-48c1-8aec-eb9fdc151d48",
+                    "resourceName": "result/download/log",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "GROUNDWATER MODULE": {
+                    "resourceId": "84924faf-39fa-4b6e-ab40-2634343cd376",
+                    "resourceName": "GROUNDWATER MODULE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/entities": {
+                    "resourceId": "39b22bea-e629-4adf-a9dc-af71ee2aba33",
+                    "resourceName": "rf/entities",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mi/timeseries": {
+                    "resourceId": "6e5fbc81-5cc3-4f9a-a3e6-e4cc873c8dd6",
+                    "resourceName": "mi/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/getDWSChartData": {
+                    "resourceId": "cea45099-7a27-44a6-894c-0296ffca3838",
+                    "resourceName": "gw/getDWSChartData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/project/temporal/data": {
+                    "resourceId": "80b944bc-fb2a-4da9-9f2f-fb5a7173b23d",
+                    "resourceName": "rop/dashboard/project/temporal/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/timeperiodconfigfile": {
+                    "resourceId": "010bedaf-663e-4442-8e4b-99a9aac2497b",
+                    "resourceName": "model/timeperiodconfigfile",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/allChildLocationList": {
+                    "resourceId": "961e4bc3-4e0b-40cb-aa79-16b3eb48bf01",
+                    "resourceName": "locations/allChildLocationList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getrankwisesource1": {
+                    "resourceId": "eb3052b4-1872-4244-b9de-606444954aaa",
+                    "resourceName": "comm/getrankwisesource1",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/fetchRiverGaugeMetaData": {
+                    "resourceId": "b97c4f5c-b0b8-4eca-9083-d25bdff3c51f",
+                    "resourceName": "rivergauge/fetchRiverGaugeMetaData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/categorized/aggregated": {
+                    "resourceId": "9c8b1e34-5c4b-467a-8977-dafaeeaca9c7",
+                    "resourceName": "reservoir/categorized/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "iwd/timeseries": {
+                    "resourceId": "1f696ec0-40d8-46dc-8832-f1030f193bfd",
+                    "resourceName": "iwd/timeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/ratingdata/downloadCsv": {
+                    "resourceId": "5b980b28-e04c-49a9-8878-ab2ab8440c24",
+                    "resourceName": "rivergauge/ratingdata/downloadCsv",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/waterdataandkpi": {
+                    "resourceId": "45922e33-7eea-45c0-a8da-93c73b75a1a1",
+                    "resourceName": "rop/dashboard/scada/waterdataandkpi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/details": {
+                    "resourceId": "6b135b05-4095-420f-adc5-4e7d51fecfde",
+                    "resourceName": "model/details",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getTimeStepforprojAndSubproj": {
+                    "resourceId": "4d904e21-6aa4-4f24-bc5e-ff99860271f7",
+                    "resourceName": "cams/getTimeStepforprojAndSubproj",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/policies": {
+                    "resourceId": "031110e2-0d54-4e55-8e23-717afbd92a99",
+                    "resourceName": "model/policies",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowforecast/masterdata": {
+                    "resourceId": "352db165-457f-49d2-b6a7-94f2e9228e0f",
+                    "resourceName": "flowforecast/masterdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought/maplocationdata": {
+                    "resourceId": "cf45f31d-1ed4-42c3-a9ac-f83569ae4dc4",
+                    "resourceName": "drought/maplocationdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/downloadAndParseTNAUHistoricalData": {
+                    "resourceId": "5ece5ae3-6db8-4b02-980c-ecafba936a60",
+                    "resourceName": "rf/downloadAndParseTNAUHistoricalData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/dashboard/scada/table/demand": {
+                    "resourceId": "8d2e9d77-1add-43f1-9fdb-f9f9049acb6a",
+                    "resourceName": "rop/dashboard/scada/table/demand",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "result/list/view": {
+                    "resourceId": "4c3edf82-aa8b-4ccf-aff9-1eca1ffdc909",
+                    "resourceName": "result/list/view",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought/config": {
+                    "resourceId": "32e80dba-5b05-49b7-ab78-7629c3ddf597",
+                    "resourceName": "drought/config",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/timeperiodconfig/schedule": {
+                    "resourceId": "9a199a97-484e-4f45-bbff-fa2bd2915f38",
+                    "resourceName": "model/timeperiodconfig/schedule",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/web/update": {
+                    "resourceId": "cdec3dbf-a9a7-4274-8f64-4bed45c196e3",
+                    "resourceName": "gw/web/update",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/uploadWaterReleaseData": {
+                    "resourceId": "137f92d6-90ba-4b8e-a876-1b754eb22bf7",
+                    "resourceName": "canal/uploadWaterReleaseData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/ratingdata/fileUpload": {
+                    "resourceId": "7905ab0f-f98a-4f0f-95a2-583a6ba8d4b9",
+                    "resourceName": "reservoir/ratingdata/fileUpload",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/aggregated": {
+                    "resourceId": "a8244911-3e51-456c-974e-b4aca33a4fc7",
+                    "resourceName": "rivergauge/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/groups": {
+                    "resourceId": "442bdb56-c920-4d93-a243-1ba10af16b81",
+                    "resourceName": "model/groups",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/chart/data": {
+                    "resourceId": "3fed36f4-7957-44fe-b807-972d2c7d6480",
+                    "resourceName": "vgis/chart/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought/computeDroughtReport": {
+                    "resourceId": "5d68afa9-99e1-42ed-a3ad-3e690763c947",
+                    "resourceName": "drought/computeDroughtReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/gis": {
+                    "resourceId": "aebbaa6e-b1fe-487d-b7dc-b74aae582bb8",
+                    "resourceName": "waterquality/gis",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "audit/gw": {
+                    "resourceId": "1d0bb1de-276b-4676-8b4d-cbc756cc073f",
+                    "resourceName": "audit/gw",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "analytics/getActiveUsersCount": {
+                    "resourceId": "eb8c1aa1-4ca3-410b-9374-5f9f0772c65f",
+                    "resourceName": "analytics/getActiveUsersCount",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getbulletinfileslist": {
+                    "resourceId": "2d18a558-020b-4c17-98a0-c8c9e2f49fce",
+                    "resourceName": "weatherForecastv2/getbulletinfileslist",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mi/aggregated": {
+                    "resourceId": "c39f541d-e919-40c1-8a4b-a2ca43867424",
+                    "resourceName": "mi/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/aggregated": {
+                    "resourceId": "89d6126e-8f7d-4b95-896e-b445d907442c",
+                    "resourceName": "rf/aggregated",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/trigger/models": {
+                    "resourceId": "2b441e65-1bc6-4bec-be33-0d082c8e5864",
+                    "resourceName": "rop/trigger/models",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/model/run/date": {
+                    "resourceId": "4b1b7c33-693f-435f-b6db-93cb155da309",
+                    "resourceName": "rop/model/run/date",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/ratingdata/downTemplate": {
+                    "resourceId": "c36c5abe-60a7-4760-b0b1-4fac120cfac6",
+                    "resourceName": "rivergauge/ratingdata/downTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowfromstreams/table": {
+                    "resourceId": "1ed65be8-a954-4609-8aa0-ae084e55dcff",
+                    "resourceName": "flowfromstreams/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "getComponentTableData": {
+                    "resourceId": "6538e9fa-faa1-415d-8e8d-e94889513ce0",
+                    "resourceName": "getComponentTableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowFromOtherStates/table": {
+                    "resourceId": "1b979b8e-68f5-450c-8a76-4467fd8608e4",
+                    "resourceName": "flowFromOtherStates/table",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/waterReleaseData": {
+                    "resourceId": "16051465-c8e5-47ca-a3ac-39b6e68844fa",
+                    "resourceName": "canal/waterReleaseData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/timeperiodconfig": {
+                    "resourceId": "90e5b6b2-2f3b-4176-a3a1-0888e0dc3fd5",
+                    "resourceName": "model/timeperiodconfig",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/uploadtankbd": {
+                    "resourceId": "048f6025-790d-4ee9-990b-8f31b4003a17",
+                    "resourceName": "mitank/uploadtankbd",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/uploadGWBulkData": {
+                    "resourceId": "73ec63a9-aa0f-454b-8ea9-36bbfb4059db",
+                    "resourceName": "gw/uploadGWBulkData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getTableData": {
+                    "resourceId": "f352b739-a0ad-4cfc-a601-813578e8355f",
+                    "resourceName": "weatherForecastv2/getTableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "flowmanagement/masterdata/root": {
+                    "resourceId": "d72c044e-f1ac-48e6-80eb-1e94e7cdbe65",
+                    "resourceName": "flowmanagement/masterdata/root",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/splitHeader": {
+                    "resourceId": "3a68ed84-e081-4c08-a53e-558d6cb757bc",
+                    "resourceName": "reservoir/splitHeader",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "deficitindent/PropagatedDataForCrop": {
+                    "resourceId": "3561963d-5834-4ebf-929c-6245da745676",
+                    "resourceName": "deficitindent/PropagatedDataForCrop",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/insertWaterReleaseCycleDateList": {
+                    "resourceId": "2eaa38a3-9555-44ca-8850-5547c8290a76",
+                    "resourceName": "canal/insertWaterReleaseCycleDateList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "bulletin/reportDownload": {
+                    "resourceId": "bb3a9859-c402-4dad-badc-3daebe4600a6",
+                    "resourceName": "bulletin/reportDownload",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/objectivefuncconfigfile": {
+                    "resourceId": "e4b7e321-df7a-44d9-99c0-c7b546257a4d",
+                    "resourceName": "model/objectivefuncconfigfile",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/piechart": {
+                    "resourceId": "15d9374e-7d9b-4f38-a067-e3e46245c1d8",
+                    "resourceName": "ndi/piechart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "reservoir/getReservoirBizData": {
+                    "resourceId": "dbfbb403-efd4-4230-b7bc-c6d1f5e3be76",
+                    "resourceName": "reservoir/getReservoirBizData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/uploadGWBulkData": {
+                    "resourceId": "79f8e829-4fbe-4d16-af7e-aa4b1bb4064d",
+                    "resourceName": "groundwater/uploadGWBulkData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/getComponentDataMapBasedOnSeason": {
+                    "resourceId": "eac199f4-2fe1-4fab-acda-b0515a52bc6e",
+                    "resourceName": "cams/getComponentDataMapBasedOnSeason",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "bulletin/listReportFiles": {
+                    "resourceId": "04c7dfe1-7456-4a93-92f3-1cabea9fd760",
+                    "resourceName": "bulletin/listReportFiles",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/convert/bulk/data": {
+                    "resourceId": "a85ca549-14c3-4f0f-9157-a1c557c4f074",
+                    "resourceName": "utility/convert/bulk/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getDataForLatLon": {
+                    "resourceId": "7f9d90f5-85b5-4253-b93b-64e7f4a73cc9",
+                    "resourceName": "weatherForecastv2/getDataForLatLon",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rf/defaultHeatMapsTrigger": {
+                    "resourceId": "9c2dc913-66d8-41aa-9b36-9282a45368f3",
+                    "resourceName": "rf/defaultHeatMapsTrigger",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ndi/map": {
+                    "resourceId": "bdf8917a-089d-48aa-bade-929c1309ae95",
+                    "resourceName": "ndi/map",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "vgis/table/data": {
+                    "resourceId": "6cf1c66d-29d3-490c-865d-3ad0e4fd99c0",
+                    "resourceName": "vgis/table/data",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getChartDataFiltered": {
+                    "resourceId": "371ceb7f-5de5-43d2-9a98-e0923d80b292",
+                    "resourceName": "weatherForecastv2/getChartDataFiltered",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getCumulativeHeatMaps": {
+                    "resourceId": "ae03135b-e3aa-482a-98ee-ed9c43492c64",
+                    "resourceName": "weatherForecastv2/getCumulativeHeatMaps",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "nowcast/getTableData": {
+                    "resourceId": "65305aff-ebdd-4f12-8bad-a8084ee18518",
+                    "resourceName": "nowcast/getTableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "insertICMCropMDData": {
+                    "resourceId": "64de7b34-e68e-4e0d-9c55-a921c01adc02",
+                    "resourceName": "insertICMCropMDData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "locations/heirarchy": {
+                    "resourceId": "a34a7801-ca52-4cf2-8167-89f889008da0",
+                    "resourceName": "locations/heirarchy",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rop/trigger": {
+                    "resourceId": "f25e4840-aac0-42de-bcab-b77636879309",
+                    "resourceName": "rop/trigger",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/getParams": {
+                    "resourceId": "5e4aeb8e-4de8-40f2-a4f6-09cfcf03838c",
+                    "resourceName": "waterquality/getParams",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/heatmap": {
+                    "resourceId": "59768bf2-1c82-4e5c-bc22-d141a3d7c3d2",
+                    "resourceName": "waterquality/heatmap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "gw/getDWSTableData": {
+                    "resourceId": "68590b52-981e-4f46-8746-69794f320184",
+                    "resourceName": "gw/getDWSTableData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "analytics/getTotalUsersChart": {
+                    "resourceId": "68536027-6f2a-4414-bfe6-16d0c0b290d7",
+                    "resourceName": "analytics/getTotalUsersChart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "GW/gwReport": {
+                    "resourceId": "558e1b0f-41a3-4c1f-9b9a-387daa10f731",
+                    "resourceName": "GW/gwReport",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "wcstructure/report": {
+                    "resourceId": "acdbf909-8251-41d6-8a77-cdb0ad69f3e5",
+                    "resourceName": "wcstructure/report",
+                    "actions": [
+                        "EDIT"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/generateWaterReleaseTemplate": {
+                    "resourceId": "5820f78d-f809-4ed4-b844-9443ae6f5087",
+                    "resourceName": "canal/generateWaterReleaseTemplate",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getSankeyChartData": {
+                    "resourceId": "bfd0e320-09bf-4fde-9900-8fa67fcbc0f0",
+                    "resourceName": "canal/getSankeyChartData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/getData": {
+                    "resourceId": "f30129ae-54bd-477e-a290-aa9d6ca747d1",
+                    "resourceName": "canal/getData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "analytics/dashBoardPerformance": {
+                    "resourceId": "a30cdd93-bba0-450f-8103-64e171701647",
+                    "resourceName": "analytics/dashBoardPerformance",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getWindData": {
+                    "resourceId": "634c4964-4895-49d8-bb2f-a452cd7b2e8b",
+                    "resourceName": "weatherForecastv2/getWindData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/parse/policydata": {
+                    "resourceId": "6cbc7f82-4992-4578-8047-7d2a7065afe3",
+                    "resourceName": "model/parse/policydata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/healthMITankTimeseries": {
+                    "resourceId": "2cae0d94-e1a8-4d72-85b0-a51fb502079b",
+                    "resourceName": "tnswip/mi/healthMITankTimeseries",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getEnsembleForecastHeatMap": {
+                    "resourceId": "5da069a6-91c8-4004-b31b-5753f88c63cd",
+                    "resourceName": "weatherForecastv2/getEnsembleForecastHeatMap",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "model/data/configuration/clear": {
+                    "resourceId": "05b66352-6a38-4aa3-9267-0affd860f1da",
+                    "resourceName": "model/data/configuration/clear",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/uploadRiverStretchBulkData": {
+                    "resourceId": "c78cfb11-03e3-4383-a324-136c6cc1758d",
+                    "resourceName": "waterquality/uploadRiverStretchBulkData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "drought/gisdata": {
+                    "resourceId": "ecc57675-70d9-4d0d-af8a-4b8e32c6a49d",
+                    "resourceName": "drought/gisdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "rivergauge/ratingdata/fileUpload": {
+                    "resourceId": "49c17f57-b453-40ff-b282-b12e9a86b2dc",
+                    "resourceName": "rivergauge/ratingdata/fileUpload",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "waterquality/scrapeRiverStretchData": {
+                    "resourceId": "9f6b608d-4b2a-49fa-89bc-ecc4df0c2637",
+                    "resourceName": "waterquality/scrapeRiverStretchData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/range": {
+                    "resourceId": "e5131be8-af8b-46f9-9ffb-6bc0cb153772",
+                    "resourceName": "comm/range",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canalLevelMetaData": {
+                    "resourceId": "e612b31c-1ee8-49fb-9c10-535204fde6e0",
+                    "resourceName": "canalLevelMetaData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "constructGWSensorData": {
+                    "resourceId": "bfa9ac25-3cfb-48ad-8940-fc1c00ebc3bf",
+                    "resourceName": "constructGWSensorData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "triggerNdi": {
+                    "resourceId": "f4c7d001-c77f-496d-bc1a-7802d7e459f0",
+                    "resourceName": "triggerNdi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ag/submitcropdata": {
+                    "resourceId": "9ea8bf50-9193-4e58-b697-5fdfbccf513a",
+                    "resourceName": "ag/submitcropdata",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "utility/units": {
+                    "resourceId": "e25e7d58-1c08-461b-8f41-9a1036547803",
+                    "resourceName": "utility/units",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/submitSatelliteCropSownAreaFromDashboard": {
+                    "resourceId": "31a9f281-3fec-436d-a537-3cc80860b729",
+                    "resourceName": "canal/submitSatelliteCropSownAreaFromDashboard",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/submitWaterReleaseData": {
+                    "resourceId": "ac5b1686-2df7-4539-913d-dd4f475b9d47",
+                    "resourceName": "canal/submitWaterReleaseData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/testGetApi": {
+                    "resourceId": "b12b1525-ff2e-41f6-b5bf-20babdc80686",
+                    "resourceName": "comm/testGetApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "mitank/updateMD": {
+                    "resourceId": "d8752936-cbbc-47f1-851f-bdc30b71bc02",
+                    "resourceName": "mitank/updateMD",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "analytics/dashBoardAnalysisChartData": {
+                    "resourceId": "f9812fec-b1b5-40f5-bf1a-64cac01f6e0c",
+                    "resourceName": "analytics/dashBoardAnalysisChartData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "cams/submitSatelliteCropSownAreaFromCSV": {
+                    "resourceId": "c53090ff-6bec-4117-b780-ac64837fcc10",
+                    "resourceName": "cams/submitSatelliteCropSownAreaFromCSV",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "tnswip/mi/fetchStatusOfTankMDUpdation": {
+                    "resourceId": "5f059680-3cba-44fa-934d-f861682c7b11",
+                    "resourceName": "tnswip/mi/fetchStatusOfTankMDUpdation",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "sm/chart": {
+                    "resourceId": "9911d462-75d0-4627-85fb-4539b7c8933c",
+                    "resourceName": "sm/chart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/getHeatMapForTimePeriod": {
+                    "resourceId": "8f4ed091-8770-40d2-af12-e0ebacd27457",
+                    "resourceName": "groundwater/getHeatMapForTimePeriod",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "weatherForecastv2/getForecastFiles": {
+                    "resourceId": "18aeac5a-6bb9-4e1c-abe5-fa5a3c5fc7de",
+                    "resourceName": "weatherForecastv2/getForecastFiles",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "canal/cropSownAreaEntry": {
+                    "resourceId": "e6e0d9e7-2ceb-4ee7-80af-73b1db48007b",
+                    "resourceName": "canal/cropSownAreaEntry",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "et/etChart": {
+                    "resourceId": "9065c252-5eb4-49b0-bf6d-da92e35a9664",
+                    "resourceName": "et/etChart",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "location/testGetApi": {
+                    "resourceId": "82539203-0d52-48c9-bc13-17d7b56f5452",
+                    "resourceName": "location/testGetApi",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "comm/getSourceWiseStationList": {
+                    "resourceId": "387b7221-97d1-40d3-b442-764309b397b3",
+                    "resourceName": "comm/getSourceWiseStationList",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/uploadBusinessData": {
+                    "resourceId": "6719a671-531f-4454-8095-1196444b6535",
+                    "resourceName": "groundwater/uploadBusinessData",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "groundwater/downloadGWFileTemplate/{source}": {
+                    "resourceId": "3cf41d8e-5835-4c78-97ec-221bc007f815",
+                    "resourceName": "groundwater/downloadGWFileTemplate/{source}",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                }
+            }
+        },
+        "User Management": {
+            "applicationId": "6d421cf8-5ed8-459b-a9b3-6236c57b7094",
+            "applicationName": "User Management",
+            "roleId": "d9168e72-9bc7-4627-854e-dec9e6952fb1",
+            "roleName": "Customer Administrator",
+            "userRoleScope": {
+                "data": null,
+                "scope": []
+            },
+            "resources": {
+                "ROLE": {
+                    "resourceId": "410b606c-9691-4be7-90f7-42c69b5ca50f",
+                    "resourceName": "ROLE",
+                    "actions": [
+                        "EDIT",
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "ACTION": {
+                    "resourceId": "dca8ee7a-9e65-4d2d-a843-3c2856d15bb6",
+                    "resourceName": "ACTION",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "SCOPE": {
+                    "resourceId": "008f509a-990b-4d11-9a02-3352c1e10c7d",
+                    "resourceName": "SCOPE",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "APPLICATION": {
+                    "resourceId": "7deffa43-d3ad-461a-a657-f481d03bca66",
+                    "resourceName": "APPLICATION",
+                    "actions": [
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "USER": {
+                    "resourceId": "86432e09-6bb2-4206-ab0d-caa1d8724085",
+                    "resourceName": "USER",
+                    "actions": [
+                        "EDIT",
+                        "READ"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                },
+                "RESOURCE": {
+                    "resourceId": "ef90e824-4c0f-4c27-af6d-7e0a4b0e86f2",
+                    "resourceName": "RESOURCE",
+                    "actions": [
+                        "READ",
+                        "EDIT"
+                    ],
+                    "actionsInfo": null,
+                    "resourceTypeName": null
+                }
+            }
+        }
+    }
+}
+let userdetails={
+    "loggedUserData": {
+        "userProfile": {
+            "userId": "879cc4de-456e-4b5d-b264-6c7c2bc37385",
+            "userName": "TnwrimsAdmin"
+        }
+    }
+}
+let csrf="null"
+          const tokensMap = {
+      'access_token': token,
+      'refresh_token': refreshToken,
+      'userInfo': userInfo
+    };
+    console.log("Sending refresh_token & access_token & userInfo to flutter ",tokensMap);
+    if (window.flutter_inappwebview) {
+      window.flutter_inappwebview.callHandler('userTokensHandler', tokensMap);
+    } else {
+      console.warn('Flutter bridge not available');
+    }
+                console.log("Sending this.permissions to flutter ",userPermissions)
+                if (window.flutter_inappwebview) {
+                  window.flutter_inappwebview.callHandler('userPermissionsHandler', userPermissions);
+                } else {
+                  console.warn('Flutter bridge not available');
+                }
+    localStorage.setItem("userPermissions", JSON.stringify(userPermissions));
+          console.log("Sending csrfToken to flutter ",csrf);
+          if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('csrfTokensHandler', csrf);
+            
+          } else {
+            console.warn('Flutter bridge not available');
+          }
+          
+
+    console.log("LocalStorage values set!");
+  </script>
+</body>
+</html>
+
